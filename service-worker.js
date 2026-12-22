@@ -3,9 +3,11 @@ const home = new URL('./', self.registration.scope);
 const index = new URL('index.html', home);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.add(new Request(home.href, { cache: 'reload' }))
-  ));
+  event.waitUntil(self.skipWaiting());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('fetch', event => {
@@ -15,23 +17,19 @@ self.addEventListener('fetch', event => {
       url.origin !== home.origin ||
       (url.pathname !== home.pathname && url.pathname !== index.pathname)) return;
 
-  event.respondWith((async () => {
+  const network = fetch(request);
+  const cacheUpdate = network.then(response => {
+    if (!response.ok || response.redirected) return;
+    const copy = response.clone();
+    return caches.open(cacheName).then(cache => cache.put(home.href, copy));
+  }).catch(() => {
+    // De kaart blijft bruikbaar als de verbinding of lokale opslag wegvalt.
+  });
+  event.waitUntil(cacheUpdate);
+  event.respondWith(network.catch(async error => {
     const cache = await caches.open(cacheName);
-    let response;
-    try {
-      response = await fetch(request);
-    } catch (error) {
-      const offline = await cache.match(home.href);
-      if (offline) return offline;
-      throw error;
-    }
-    if (response.ok && !response.redirected) {
-      try {
-        await cache.put(home.href, response.clone());
-      } catch (error) {
-        console.warn('Offline opslaan is mislukt.', error);
-      }
-    }
-    return response;
-  })());
+    const offline = await cache.match(home.href);
+    if (offline) return offline;
+    throw error;
+  }));
 });
