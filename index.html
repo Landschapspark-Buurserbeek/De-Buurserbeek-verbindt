@@ -361,6 +361,26 @@ header:has(.header-utilities)>h1,header:has(.header-utilities)>p{padding-inline-
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./app-icon-192.png">
 <meta name="theme-color" content="#234d3a">
+<style>
+#install-app{position:absolute;top:calc(100% + 62px);right:8px;
+  min-height:36px;padding:6px 10px;border:1px solid #b9cbb8;border-radius:8px;
+  background:#fff;color:#234d3a;font:600 12px Arial,sans-serif;cursor:pointer}
+header:has(#install-app:not([hidden]))>h1,
+header:has(#install-app:not([hidden]))>p{padding-inline-end:140px}
+#install-app:focus-visible,#install-help button:focus-visible{outline:3px solid #b65c42;outline-offset:2px}
+#install-help{width:min(28rem,calc(100% - 2rem));padding:1.25rem;border:1px solid #b9cbb8;
+  border-radius:12px;background:#fff;color:#234d3a}
+#install-help::backdrop{background:#18332688}
+#install-help h2{margin:0 0 .75rem}
+#install-help button{min-height:40px;padding:.4rem .8rem;cursor:pointer}
+@media(max-width:600px){
+  header:has(#install-app:not([hidden])) .header-utilities{gap:8px;padding-bottom:8px}
+  header:has(#install-app:not([hidden])) #header-map-link,
+  #install-app{position:relative;top:auto}
+  header:has(#install-app:not([hidden]))>h1,
+  header:has(#install-app:not([hidden]))>p{padding-inline-end:0}
+}
+</style>
 </head>
 <body>
 <header><div class="header-utilities"><div id="languageChoice" role="group" aria-label="Taal / Sprache / Language">
@@ -369,6 +389,7 @@ header:has(.header-utilities)>h1,header:has(.header-utilities)>p{padding-inline-
 <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
 </div>
 <a id="header-map-link" href="https://www.google.com/maps/place/Haaksbergen/@52.1621677,6.6743166,19203m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47b872a9286f51d9:0x7461737500d089a7!8m2!3d52.1581512!4d6.7473399!16zL20vMHZoZDU" target="_blank" rel="noopener noreferrer" aria-label="Open de omgeving in Google Maps" title="Open de omgeving in Google Maps"><img src="data:image/webp;base64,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" alt="" width="24" height="24"></a>
+<button type="button" id="install-app" aria-haspopup="dialog" hidden>Installeer de app</button>
 </div>
   <h1>Landschapspark Buurserbeek</h1>
   <p>Ontdek het Haaksbergse landschap</p>
@@ -909,6 +930,71 @@ if ('serviceWorker' in navigator && window.isSecureContext &&
     });
   });
 }
+</script>
+<dialog id="install-help" aria-labelledby="install-title">
+  <h2 id="install-title">Installeer de app</h2>
+  <p id="install-instructions"></p>
+  <form method="dialog"><button id="install-close" autofocus>Sluiten</button></form>
+</dialog>
+<script>
+(() => {
+  const button = document.getElementById('install-app');
+  const dialog = document.getElementById('install-help');
+  const title = document.getElementById('install-title');
+  const instructions = document.getElementById('install-instructions');
+  const close = document.getElementById('install-close');
+  const copy = {
+    nl: ['Installeer de app', 'Sluiten',
+         'Open de kaart in Safari. Tik op Delen → Zet op beginscherm → Voeg toe. Laat Open als webapp aanstaan als je die optie ziet.',
+         'Open het browsermenu en kies App installeren of Toevoegen aan startscherm.'],
+    de: ['App installieren', 'Schließen',
+         'Öffne die Karte in Safari. Tippe auf Teilen → Zum Home-Bildschirm → Hinzufügen. Lass Als Web-App öffnen aktiviert, falls diese Option angezeigt wird.',
+         'Öffne das Browsermenü und wähle App installieren oder Zum Startbildschirm hinzufügen.'],
+    en: ['Install the app', 'Close',
+         'Open the map in Safari. Tap Share → Add to Home Screen → Add. Leave Open as Web App enabled if you see that option.',
+         'Open your browser menu and choose Install app or Add to Home screen.']
+  };
+  const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let installPrompt;
+
+  function updateCopy() {
+    const [label, closeLabel, appleHelp, browserHelp] = copy[document.documentElement.lang] || copy.nl;
+    button.textContent = label;
+    title.textContent = label;
+    close.textContent = closeLabel;
+    instructions.textContent = apple ? appleHelp : browserHelp;
+  }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = undefined;
+    button.hidden = true;
+  });
+  button.addEventListener('click', async () => {
+    if (installPrompt) {
+      const prompt = installPrompt;
+      installPrompt = undefined;
+      try {
+        await prompt.prompt();
+        return;
+      } catch {
+        // Toon de stappen als het installatievenster niet kan openen.
+      }
+    }
+    dialog.showModal();
+  });
+
+  updateCopy();
+  new MutationObserver(updateCopy).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['lang']
+  });
+  button.hidden = !window.isSecureContext || location.protocol === 'file:' ||
+    navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+})();
 </script>
 </body>
 </html>
