@@ -358,7 +358,10 @@ header:has(.header-utilities)>h1,header:has(.header-utilities)>p{padding-inline-
 #header-map-link img{display:block;object-fit:contain}
 #header-map-link:focus-visible{outline:3px solid #b65c42;outline-offset:2px}
 .filterbar button:disabled{opacity:.55;cursor:default}
-</style></head>
+</style><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./app-icon-192.png">
+<meta name="theme-color" content="#234d3a">
+</head>
 <body>
 <header><div class="header-utilities"><div id="languageChoice" role="group" aria-label="Taal / Sprache / Language">
 <button type="button" data-lang="nl" lang="nl" aria-label="Nederlands" aria-pressed="true">NL</button>
@@ -897,5 +900,15 @@ document.getElementById('languageChoice').addEventListener('click', event => {
  siteLanguage=lang;
  refreshLanguage();
 });
-</script></body>
+</script><script>
+if ('serviceWorker' in navigator && window.isSecureContext &&
+    /^https?:$/.test(location.protocol) && /\/(?:index\.html)?$/.test(location.pathname)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(error => {
+      console.warn('De offline kaart kon niet worden ingesteld.', error);
+    });
+  });
+}
+</script>
+</body>
 </html>
