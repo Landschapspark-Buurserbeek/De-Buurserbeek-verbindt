@@ -384,11 +384,18 @@ header:has(#install-app:not([hidden]))>p{padding-inline-end:140px}
 <style>
 .zoom-toolbar[hidden],#mapViewport[hidden],main > .panel[hidden]{display:none!important}
 #agenda-panel{margin:18px 0}
-#agenda-list{list-style:none;padding:0;margin:0}
-#agenda-list li{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
-#agenda-list time{font-weight:bold;color:var(--forest)}
-#agenda-list h3{margin:5px 0}
-#agenda-list p{margin:0 0 6px}
+#agenda-list{display:grid;gap:18px}
+.agenda-month>h3{margin:0 0 8px;color:var(--forest);font-size:1.05rem}
+.agenda-month>h3::first-letter{text-transform:uppercase}
+.agenda-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));
+  gap:10px;list-style:none;padding:0;margin:0}
+.agenda-tiles>li{min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;
+  background:var(--paper);overflow-wrap:anywhere}
+.agenda-tiles time{font-weight:600;color:var(--forest);font-size:.875rem}
+.agenda-tiles h4{margin:4px 0 0;font-size:1rem}
+#agenda-list .agenda-tiles p{margin:4px 0 0;font-size:.875rem}
+.agenda-tiles a{display:inline-block;margin-top:6px;color:var(--forest);font-size:.875rem}
+@media(max-width:520px){.agenda-tiles{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -425,7 +432,7 @@ header:has(#install-app:not([hidden]))>p{padding-inline-end:140px}
   <section class="story" id="agenda-panel" hidden aria-labelledby="agenda-heading">
 <h2 id="agenda-heading">Agenda</h2>
 <p id="agenda-empty"></p>
-<ul id="agenda-list"></ul>
+<div id="agenda-list"></div>
 </section>
 <div class="zoom-toolbar" aria-label="Kaart vergroten en verkleinen">
   <span>Kaartgrootte</span>
@@ -894,7 +901,21 @@ function renderAgenda() {
  empty.textContent=emptyText;
  empty.hidden=items.length>0;
  const format=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'});
+ const monthFormat=new Intl.DateTimeFormat(locale,{month:'long',year:'numeric',timeZone:'UTC'});
+ let previousMonth='';
+ let monthList;
  for (const event of items) {
+   const month=event.date.slice(0,7);
+   if (month!==previousMonth) {
+     const group=document.createElement('section');
+     const heading=document.createElement('h3');
+     heading.textContent=monthFormat.format(new Date(event.date));
+     monthList=document.createElement('ul');
+     monthList.className='agenda-tiles';
+     group.append(heading,monthList);
+     list.append(group);
+     previousMonth=month;
+   }
    const item=document.createElement('li');
    const time=document.createElement('time');
    time.dateTime=event.date;
@@ -908,7 +929,7 @@ function renderAgenda() {
      end.textContent=format.format(new Date(event.endDate));
      dateLine.append(' – ',end);
    }
-   const name=document.createElement('h3');
+   const name=document.createElement('h4');
    name.textContent=event.name;
    item.append(dateLine,name);
    if (event.organizer?.trim()) {
@@ -925,7 +946,7 @@ function renderAgenda() {
      link.textContent=more;
      item.append(link);
    }
-   list.append(item);
+   monthList.append(item);
  }
 }
 
